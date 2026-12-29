@@ -37,6 +37,7 @@
   object-fit: cover;
   user-select: none;
 }
+.notice-card.notice-waste .notice-image { object-position: center 78%; }
 .notice-carousel .notice-card { padding: 0 0 24px; }
 .notice-carousel .notice-card > :not(img) { margin-inline: 24px; }
 .notice-carousel .card-top { margin-top: 20px; width: calc(100% - 48px); }
@@ -232,6 +233,21 @@
 .amenity-gallery-controls:not([hidden]) { display: grid; grid-template-columns: 44px minmax(0, 330px) 44px; align-items: center; justify-content: center; gap: 8px; }
 .amenity-gallery-controls button { min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 1.65rem; cursor: pointer; }
 .amenity-caption { text-align: center; font: 700 clamp(1rem, 2.4vw, 1.4rem) Manrope, sans-serif; }
+.amenity-booking:not([hidden]) {
+  width: min(100%, 500px);
+  margin: 12px auto 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.55;
+}
+.amenity-booking p + p { margin-top: 6px; }
+.amenity-booking strong { margin-inline-end: .35em; }
+.amenity-booking a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .18em; }
+.amenity-image-note { color: var(--muted); font-size: .875rem; }
 @media (prefers-reduced-motion: reduce) {
   .is-layered .amenity-tile { transition: none; }
 }
@@ -403,7 +419,20 @@
 .hero .text-button { border-color: currentColor; }
 .hero .button.coral { background: #ffdc85; color: #532408; }
 .hero .button.coral:hover { background: #ffe7a8; }
-.hero-scene { grid-area: scene; }
+.hero-scene { grid-area: scene; position: relative; }
+.hero-wordmark {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 1%;
+  inset-inline-start: 44%;
+  transform: translateX(-50%);
+  display: block;
+  width: min(42%, 380px);
+  height: auto;
+  --wordmark-edge: #ffe4b6;
+  filter: drop-shadow(0 .65px var(--wordmark-edge)) drop-shadow(0 -.65px var(--wordmark-edge))
+    drop-shadow(.65px 0 var(--wordmark-edge)) drop-shadow(-.65px 0 var(--wordmark-edge));
+}
 .hero-scene .hero-image {
   --entrance-highlight: #f4b95ee8;
   filter: drop-shadow(1px 0 var(--entrance-highlight)) drop-shadow(-1px 0 var(--entrance-highlight))

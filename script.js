@@ -101,6 +101,7 @@ shareLocation.addEventListener('click', async () => {
 const amenityTrack = document.querySelector('#amenity-gallery-track');
 const galleryControls = document.querySelector('.amenity-gallery-controls');
 const amenityCaption = galleryControls.querySelector('.amenity-caption');
+const amenityBooking = document.querySelector('.amenity-booking');
 const amenities = [...amenityTrack.querySelectorAll('.amenity-tile')];
 let activeAmenity = 0;
 let galleryVisible = false;
@@ -116,14 +117,24 @@ function showAmenity(index, announce = false) {
     tile.setAttribute('aria-hidden', 'true');
   });
   amenityCaption.setAttribute('aria-live', announce ? 'polite' : 'off');
-  amenityCaption.textContent = amenities[activeAmenity].querySelector('span').textContent;
+  const activeTile = amenities[activeAmenity];
+  amenityCaption.textContent = activeTile.querySelector('span').textContent;
+  const booking = activeTile.querySelector('.amenity-booking-details');
+  amenityBooking.replaceChildren(...(booking ? [booking.content.cloneNode(true)] : []));
+  amenityBooking.hidden = !booking;
 }
 
 function syncGalleryPlayback() {
   clearInterval(galleryTimer);
-  if (reducedMotion.matches || !galleryVisible || document.hidden || galleryDrag) return;
+  if (reducedMotion.matches || !galleryVisible || document.hidden || galleryDrag ||
+      amenityBooking.matches(':hover, :focus-within')) return;
   galleryTimer = setInterval(() => showAmenity(activeAmenity + 1), 5000);
 }
+
+amenityBooking.addEventListener('pointerenter', syncGalleryPlayback);
+amenityBooking.addEventListener('pointerleave', syncGalleryPlayback);
+amenityBooking.addEventListener('focusin', syncGalleryPlayback);
+amenityBooking.addEventListener('focusout', () => queueMicrotask(syncGalleryPlayback));
 
 galleryControls.addEventListener('click', event => {
   const button = event.target.closest('button');
