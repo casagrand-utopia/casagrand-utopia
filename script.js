@@ -15,7 +15,7 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
 const carousel = document.querySelector('.notice-carousel');
 const slides = [...carousel.querySelectorAll('.notice-card')];
 const slideList = carousel.querySelector('.notice-slides');
-const nextNotice = carousel.querySelector('.notice-next');
+const noticeButtons = carousel.querySelectorAll('.notice-nav');
 const position = carousel.querySelector('.notice-position');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let activeNotice = 0;
@@ -23,7 +23,7 @@ let heldPointer = null;
 let rotation;
 
 function showNotice(index) {
-  activeNotice = index % slides.length;
+  activeNotice = (index + slides.length) % slides.length;
   slides.forEach((slide, i) => { slide.inert = i !== activeNotice; });
   position.textContent = `${activeNotice + 1} / ${slides.length}`;
 }
@@ -35,18 +35,18 @@ function syncRotation() {
   }
 }
 
-function advanceNotice() {
-  showNotice(activeNotice + 1);
-  syncRotation();
-}
-
 function releaseNotice(event) {
   if (event.pointerId !== heldPointer) return;
   heldPointer = null;
   syncRotation();
 }
 
-nextNotice.addEventListener('click', advanceNotice);
+noticeButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    showNotice(activeNotice + Number(button.dataset.noticeDirection));
+    syncRotation();
+  });
+});
 slideList.addEventListener('pointerdown', event => {
   if (event.button !== 0 || !event.isPrimary) return;
   heldPointer = event.pointerId;
@@ -65,7 +65,7 @@ reducedMotion.addEventListener('change', syncRotation);
 
 showNotice(0);
 slideList.classList.add('is-ready');
-nextNotice.hidden = false;
+noticeButtons.forEach(button => { button.hidden = false; });
 position.hidden = false;
 syncRotation();
 

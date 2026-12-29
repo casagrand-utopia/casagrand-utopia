@@ -82,10 +82,28 @@
       <p>Wishing all Utopians and their families a joyful and healthy 2027. May the year ahead bring happiness to every home and many moments to celebrate together.</p>
     </article>
     </div>
-    <button class="notice-next" type="button" hidden aria-label="Next notice" aria-controls="notice-slides"></button>
+    <button class="notice-nav notice-prev" type="button" data-notice-direction="-1" hidden aria-label="Previous notice" aria-controls="notice-slides"></button>
+    <button class="notice-nav notice-next" type="button" data-notice-direction="1" hidden aria-label="Next notice" aria-controls="notice-slides"></button>
     <span class="notice-position" hidden></span>
     </div>
-    <div class="quick-links"><a href="#helpdesk"><span>01</span><strong>Report an issue</strong><small>Helpdesk & escalation</small></a><a href="#guidelines"><span>02</span><strong>Community SOPs</strong><small>Everyday procedures</small></a><a href="#amenities"><span>03</span><strong>Amenities & bookings</strong><small>Hours and usage rules</small></a><a href="#events"><span>04</span><strong>Events calendar</strong><small>Coming together</small></a></div>
+    <nav class="quick-links" aria-label="Resident shortcuts">
+      <a class="quick-link" href="#helpdesk">
+        <img class="quick-link-image" src="help-facility-team.webp" alt="" loading="lazy" decoding="async">
+        <div class="quick-link-copy"><strong>Report an issue</strong><small>Helpdesk &amp; escalation</small></div>
+      </a>
+      <a class="quick-link" href="#guidelines">
+        <img class="quick-link-image" src="assets/community-sop-shortcut.jpg" alt="" loading="lazy" decoding="async">
+        <div class="quick-link-copy"><strong>Community SOPs</strong><small>Everyday procedures</small></div>
+      </a>
+      <a class="quick-link" href="#amenities">
+        <img class="quick-link-image" src="assets/casagrand/utopia/Swimming-Pool.jpg" alt="" loading="lazy" decoding="async">
+        <div class="quick-link-copy"><strong>Amenities &amp; bookings</strong><small>Hours and how to book</small></div>
+      </a>
+      <a class="quick-link" href="#events">
+        <img class="quick-link-image" src="assets/casagrand/utopia/Ampitheatre.jpg" alt="" loading="lazy" decoding="async">
+        <div class="quick-link-copy"><strong>Events calendar</strong><small>Community events</small></div>
+      </a>
+    </nav>
   </div>
 </section>
 <section class="hub-section section soft" id="governance"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">ASSOCIATION & GOVERNANCE</p><h2>Board of <em>Managers.</em></h2></div></div><div class="bom-officers" id="bom-officers">
